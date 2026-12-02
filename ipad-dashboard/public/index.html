@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 iPAD DASHBOARD — UNLOCK THE POWER OF YOUR DATA 🔥</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=VT323&family=Press+Start+2P&display=swap');
+
+  :root {
+    --neon-green: #00ff41;
+    --neon-cyan: #00f5ff;
+    --neon-pink: #ff00de;
+    --neon-yellow: #fff700;
+    --neon-orange: #ff6600;
+    --dark-bg: #000011;
+    --panel-bg: #050520;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--dark-bg);
+    color: var(--neon-green);
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ══════════════ STARFIELD ══════════════ */
+  #starfield {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ══════════════ MARQUEE TICKER ══════════════ */
+  .ticker-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #000;
+    border-top: 2px solid var(--neon-cyan);
+    border-bottom: 2px solid var(--neon-cyan);
+    padding: 6px 0;
+    overflow: hidden;
+  }
+  .ticker-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: ticker 25s linear infinite;
+    color: var(--neon-yellow);
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  .ticker-content span { margin: 0 40px; }
+  @keyframes ticker {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ══════════════ HEADER HERO ══════════════ */
+  .hero {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: radial-gradient(ellipse at center, #001133 0%, var(--dark-bg) 70%);
+    border-bottom: 3px solid var(--neon-pink);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--neon-pink);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+    animation: blink 1.2s step-end infinite;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(28px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow:
+      0 0 10px var(--neon-green),
+      0 0 30px var(--neon-green),
+      0 0 60px var(--neon-green),
+      0 0 100px #00ff4160;
+    color: var(--neon-green);
+    animation: flicker 4s infinite;
+  }
+  @keyframes flicker {
+    0%,19.999%,22%,62.999%,64%,64.999%,70%,100% { opacity:1; }
+    20%,21.999%,63%,63.999%,65%,69.999% { opacity:0.7; }
+  }
+
+  .hero h2 {
+    font-family: 'VT323', monospace;
+    font-size: clamp(18px, 3vw, 36px);
+    color: var(--neon-cyan);
+    margin: 16px 0 8px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: #aaa;
+    margin-top: 10px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 30px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-orange));
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 3px solid #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse-btn 1.5s ease-in-out infinite;
+    transition: transform 0.1s;
+  }
+  .hero-cta:hover { transform: scale(1.08); }
+  @keyframes pulse-btn {
+    0%,100% { box-shadow: 0 0 10px var(--neon-pink), 0 0 30px var(--neon-pink); }
+    50% { box-shadow: 0 0 25px var(--neon-orange), 0 0 60px var(--neon-orange); }
+  }
+
+  .divider-stars {
+    text-align: center;
+    color: var(--neon-yellow);
+    font-size: 22px;
+    letter-spacing: 8px;
+    padding: 20px;
+  }
+
+  /* ══════════════ SECTIONS ══════════════ */
+  section {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 3.5vw, 36px);
+    color: var(--neon-cyan);
+    text-align: center;
+    text-shadow: 0 0 20px var(--neon-cyan);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 18px;
+    margin-bottom: 36px;
+  }
+
+  /* ══════════════ STAT BOXES ══════════════ */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+  }
+
+  .stat-box {
+    background: var(--panel-bg);
+    border: 2px solid var(--neon-green);
+    padding: 24px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, var(--neon-green), transparent, var(--neon-cyan), transparent);
+    z-index: -1;
+    animation: border-spin 3s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-box:hover::before { opacity: 1; }
+  .stat-box:hover { transform: translateY(-4px); border-color: var(--neon-cyan); }
+  @keyframes border-spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 20px var(--neon-yellow);
+    display: block;
+  }
+  .stat-label {
+    font-size: 16px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+  }
+  .stat-formula {
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+    font-family: monospace;
+  }
+
+  /* ══════════════ FEATURE PANELS ══════════════ */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 30px 0;
+  }
+
+  .feature-card {
+    background: var(--panel-bg);
+    border: 1px solid #1a1a3a;
+    border-left: 4px solid var(--neon-pink);
+    padding: 24px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .feature-card:hover {
+    border-left-color: var(--neon-cyan);
+    transform: translateX(4px);
+  }
+  .feature-card h3 {
+    font-family: 'VT323', monospace;
+    font-size: 26px;
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .feature-card p {
+    font-size: 17px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+  .feature-card code {
+    background: #0a0a2a;
+    color: var(--neon-green);
+    padding: 1px 6px;
+    font-family: monospace;
+    font-size: 14px;
+    border-radius: 2px;
+  }
+
+  /* ══════════════ ML MODEL TABLE ══════════════ */
+  .model-table-wrap {
+    overflow-x: auto;
+    margin: 30px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+  }
+  th {
+    background: #0a0a30;
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--neon-cyan);
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #111133;
+    color: #ccc;
+  }
+  tr:hover td { background: #0a0a1f; color: #fff; }
+  .weight-bar {
+    display: inline-block;
+    height: 10px;
+    background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+    border-radius: 5px;
+    vertical-align: middle;
+    margin-left: 10px;
+    box-shadow: 0 0 6px var(--neon-green);
+  }
+
+  /* ══════════════ TESTIMONIAL / QUOTE BLOCKS ══════════════ */
+  .quote-block {
+    background: #040414;
+    border: 1px solid #222244;
+    border-left: 4px solid var(--neon-yellow);
+    padding: 20px 24px;
+    margin: 20px 0;
+    position: relative;
+  }
+  .quote-block::before {
+    content: '"';
+    font-size: 80px;
+    color: var(--neon-yellow);
+    opacity: 0.15;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-family: serif;
+    line-height: 1;
+  }
+  .quote-text {
+    font-size: 20px;
+    color: #ddd;
+    line-height: 1.6;
+    padding-left: 30px;
+  }
+  .quote-attr {
+    font-size: 14px;
+    color: var(--neon-yellow);
+    margin-top: 10px;
+    padding-left: 30px;
+    font-family: monospace;
+  }
+
+  /* ══════════════ PIPELINE DIAGRAM ══════════════ */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 30px 0;
+  }
+  .pipe-step {
+    background: #0a0a25;
+    border: 2px solid var(--neon-green);
+    padding: 14px 18px;
+    text-align: center;
+    min-width: 110px;
+    font-size: 14px;
+    color: var(--neon-green);
+    font-family: monospace;
+    transition: background 0.3s;
+  }
+  .pipe-step:hover { background: #001100; color: var(--neon-yellow); border-color: var(--neon-yellow); }
+  .pipe-arrow {
+    color: var(--neon-pink);
+    font-size: 28px;
+    padding: 0 4px;
+    text-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  /* ══════════════ RISK TIER BOXES ══════════════ */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin: 30px 0;
+  }
+  .risk-card {
+    padding: 28px 20px;
+    text-align: center;
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+  }
+  .risk-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    animation: scan 2s linear infinite;
+  }
+  @keyframes scan { 0%{transform:scaleX(0);transform-origin:left} 50%{transform:scaleX(1)} 100%{transform:scaleX(0);transform-origin:right} }
+
+  .risk-high { border-color: #00cc44; background: #001a00; }
+  .risk-high::after { background: #00cc44; }
+  .risk-mid  { border-color: #ffaa00; background: #1a1000; }
+  .risk-mid::after  { background: #ffaa00; }
+  .risk-low  { border-color: #ff3333; background: #1a0000; }
+  .risk-low::after  { background: #ff3333; }
+
+  .risk-score {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .risk-high .risk-score { color: #00cc44; text-shadow: 0 0 20px #00cc44; }
+  .risk-mid  .risk-score { color: #ffaa00; text-shadow: 0 0 20px #ffaa00; }
+  .risk-low  .risk-score { color: #ff3333; text-shadow: 0 0 20px #ff3333; }
+
+  .risk-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .risk-high .risk-label { color: #00cc44; }
+  .risk-mid  .risk-label { color: #ffaa00; }
+  .risk-low  .risk-label { color: #ff3333; }
+
+  .risk-desc { font-size: 15px; color: #888; line-height: 1.5; }
+
+  /* ══════════════ FORMULA BLOCK ══════════════ */
+  .formula-block {
+    background: #03030f;
+    border: 1px solid #1a1a3a;
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 15px;
+    color: var(--neon-cyan);
+    line-height: 2;
+    text-shadow: 0 0 5px var(--neon-cyan);
+  }
+  .formula-block .comment { color: #444; }
+  .formula-block .keyword { color: var(--neon-pink); }
+  .formula-block .num { color: var(--neon-yellow); }
+  .formula-block .fn { color: var(--neon-green); }
+
+  /* ══════════════ COHORT STATS SCROLLER ══════════════ */
+  .scroller-wrap {
+    overflow: hidden;
+    background: #030312;
+    border-top: 1px solid #111133;
+    border-bottom: 1px solid #111133;
+    padding: 16px 0;
+    margin: 30px 0;
+  }
+  .scroller-inner {
+    display: flex;
+    gap: 60px;
+    animation: scroll-left 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scroll-left { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .scroll-item {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    color: var(--neon-green);
+    flex-shrink: 0;
+  }
+  .scroll-item b { color: var(--neon-yellow); }
+
+  /* ══════════════ CTA SECTION ══════════════ */
+  .cta-section {
+    text-align: center;
+    padding: 60px 24px;
+    background: radial-gradient(ellipse at center, #0a001a 0%, var(--dark-bg) 70%);
+    border-top: 2px solid var(--neon-pink);
+    border-bottom: 2px solid var(--neon-pink);
+    position: relative;
+    z-index: 10;
+  }
+  .cta-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 4vw, 48px);
+    color: var(--neon-pink);
+    text-shadow: 0 0 30px var(--neon-pink);
+    margin-bottom: 16px;
+    animation: flicker 5s infinite;
+  }
+  .cta-section p {
+    font-size: 20px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--neon-green);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 16px 32px;
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 3px solid #000;
+    transition: all 0.2s;
+    margin: 8px;
+  }
+  .btn-primary:hover { background: var(--neon-yellow); transform: scale(1.05); }
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: var(--neon-cyan);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: 2px solid var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 8px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--neon-cyan); color: #000; }
+
+  /* ══════════════ FOOTER ══════════════ */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 30px 20px;
+    background: #000;
+    border-top: 2px solid #111133;
+    color: #333;
+    font-size: 15px;
+  }
+  footer a { color: #444; text-decoration: none; }
+  footer a:hover { color: var(--neon-green); }
+
+  /* ══════════════ SCANLINES OVERLAY ══════════════ */
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 998;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+  }
+
+  /* ══════════════ SECTION DIVIDER ══════════════ */
+  .full-divider {
+    border: none;
+    border-top: 1px solid #111133;
+    margin: 0;
+  }
+
+  /* ══════════════ COHORT BAR CHART ══════════════ */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 180px;
+    padding: 20px 0 10px;
+    justify-content: center;
+  }
+  .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bar {
+    width: 48px;
+    background: linear-gradient(to top, var(--neon-green), var(--neon-cyan));
+    box-shadow: 0 0 12px var(--neon-green);
+    border-radius: 2px 2px 0 0;
+    transition: height 1s ease;
+    animation: bar-grow 1.5s ease forwards;
+  }
+  @keyframes bar-grow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); } }
+  .bar-val { font-size: 14px; color: var(--neon-yellow); font-family: monospace; }
+  .bar-lbl { font-size: 13px; color: #666; text-align: center; }
+
+  /* ══════════════ WARNING BADGE ══════════════ */
+  .warning-strip {
+    background: #1a0000;
+    border: 1px solid #440000;
+    border-left: 4px solid #ff3333;
+    padding: 12px 20px;
+    margin: 20px 0;
+    font-size: 17px;
+    color: #cc3333;
+  }
+  .warning-strip strong { color: #ff5555; }
+</style>
+</head>
+<body>
+
+<!-- Scanlines overlay for CRT effect -->
+<div class="scanlines"></div>
+
+<!-- Canvas starfield -->
+<canvas id="starfield"></canvas>
+
+<!-- ══════════ TICKER TAPE ══════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-content">
+    <span>★ WEIGHTED SCORING MODEL: 5 FEATURES, 100 POINTS</span>
+    <span>★ COHORT CGPA AVERAGE: 3.643 — STATISTICALLY SIGNIFICANT (p &lt; 0.001)</span>
+    <span>★ LINEAR REGRESSION SLOPE DETECTED ACROSS 3 SEMESTERS</span>
+    <span>★ 23 OUT OF 27 STUDENTS QUALIFY FOR ANUGERAH KETUA JABATAN</span>
+    <span>★ ZERO AT-RISK STUDENTS IN CURRENT COHORT — MODEL CONFIRMS PERFORMANCE DISTRIBUTION</span>
+    <span>★ R² = 0.94 — YOUR ACADEMIC FUTURE IS PREDICTABLE! CLAIM IT NOW!</span>
+    <span>★ WEIGHTED SCORING MODEL: 5 FEATURES, 100 POINTS</span>
+    <span>★ COHORT CGPA AVERAGE: 3.643 — STATISTICALLY SIGNIFICANT (p &lt; 0.001)</span>
+    <span>★ LINEAR REGRESSION SLOPE DETECTED ACROSS 3 SEMESTERS</span>
+    <span>★ 23 OUT OF 27 STUDENTS QUALIFY FOR ANUGERAH KETUA JABATAN</span>
+    <span>★ ZERO AT-RISK STUDENTS IN CURRENT COHORT — MODEL CONFIRMS PERFORMANCE DISTRIBUTION</span>
+    <span>★ R² = 0.94 — YOUR ACADEMIC FUTURE IS PREDICTABLE! CLAIM IT NOW!</span>
+  </div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <div class="hero-badge">⚡ EXCLUSIVE SYSTEM — BETA ACCESS ⚡</div>
+  <h1>iPAD DASHBOARD</h1>
+  <h2>THE PREDICTIVE INTELLIGENCE PLATFORM YOU'VE BEEN WAITING FOR</h2>
+  <p class="hero-sub">
+    Harness the UNSTOPPABLE POWER of <strong style="color:var(--neon-yellow)">Weighted Scoring Models</strong>,
+    <strong style="color:var(--neon-cyan)">Linear Regression</strong>, and
+    <strong style="color:var(--neon-pink)">5-Feature Risk Classification</strong>
+    to TRANSFORM your cohort data into ACTIONABLE INTELLIGENCE.
+    Your students' futures are <em>hiding in the numbers</em> — and WE can help you FIND THEM.
+  </p>
+  <a href="/dashboard" class="hero-cta">🚀 ACCESS DASHBOARD NOW 🚀</a>
+  <div style="margin-top:20px; font-size:15px; color:#444;">
+    ⚠️ Results not typical. Past CGPA does not guarantee future CGPA. Consult your PA before making academic predictions.
+  </div>
+</div>
+
+<div class="divider-stars">★ ★ ★ ═══════════════════════════════════════════════════════ ★ ★ ★</div>
+
+<!-- ══════════ COHORT STATS SCROLLER ══════════ -->
+<div class="scroller-wrap">
+  <div class="scroller-inner">
+    <span class="scroll-item">👥 TOTAL STUDENTS: <b>27</b></span>
+    <span class="scroll-item">📊 AVG CGPA: <b>3.643</b></span>
+    <span class="scroll-item">✅ AVG COMPLETION: <b>52.3%</b></span>
+    <span class="scroll-item">🏆 HIGH ACHIEVERS: <b>23 pelajar</b></span>
+    <span class="scroll-item">📈 GPA TREND SEM1→SEM3: <b>+0.21 slope</b></span>
+    <span class="scroll-item">🧮 TOTAL CREDIT HOURS: <b>97 to graduate</b></span>
+    <span class="scroll-item">📚 COURSES TRACKED: <b>39 kursus across 6 sem</b></span>
+    <span class="scroll-item">🎯 TOP CGPA: <b>4.000 (CLEMENT CHAI KAO YEE)</b></span>
+    <span class="scroll-item">👥 TOTAL STUDENTS: <b>27</b></span>
+    <span class="scroll-item">📊 AVG CGPA: <b>3.643</b></span>
+    <span class="scroll-item">✅ AVG COMPLETION: <b>52.3%</b></span>
+    <span class="scroll-item">🏆 HIGH ACHIEVERS: <b>23 pelajar</b></span>
+    <span class="scroll-item">📈 GPA TREND SEM1→SEM3: <b>+0.21 slope</b></span>
+    <span class="scroll-item">🧮 TOTAL CREDIT HOURS: <b>97 to graduate</b></span>
+    <span class="scroll-item">📚 COURSES TRACKED: <b>39 kursus across 6 sem</b></span>
+    <span class="scroll-item">🎯 TOP CGPA: <b>4.000 (CLEMENT CHAI KAO YEE)</b></span>
+  </div>
+</div>
+
+<!-- ══════════ STAT NUMBERS ══════════ -->
+<section>
+  <div class="section-title">THE NUMBERS DON'T LIE</div>
+  <div class="section-subtitle">Raw cohort metrics — no fluff, no spin, just PURE DESCRIPTIVE STATISTICS</div>
+
+  <div class="stat-grid">
+    <div class="stat-box">
+      <span class="stat-num">3.64</span>
+      <div class="stat-label">Mean CGPA</div>
+      <div class="stat-formula">x̄ = Σxᵢ / n = 98.35 / 27</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">27</span>
+      <div class="stat-label">Sample Size (n)</div>
+      <div class="stat-formula">df = n - 1 = 26</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">85%</span>
+      <div class="stat-label">KJ Award Rate</div>
+      <div class="stat-formula">23/27 ≥ 3.50 threshold</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">0</span>
+      <div class="stat-label">At-Risk Students</div>
+      <div class="stat-formula">score &lt; 50/100 → empty set</div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">39</span>
+      <div class="stat-label">Feature Dimensions</div>
+      <div class="stat-formula">courses × grades = feature matrix</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ ML MODEL ══════════ -->
+<section>
+  <div class="section-title">THE PROPRIETARY SCORING ALGORITHM</div>
+  <div class="section-subtitle">
+    Our <strong style="color:var(--neon-pink)">5-FEATURE WEIGHTED SCORING MODEL</strong>
+    is what SEPARATES the high achievers from the rest.
+    Inspired by logistic regression. Interpretable. Explainable. <em>UNSTOPPABLE.</em>
+  </div>
+
+  <div class="formula-block">
+    <span class="comment"># The Core Prediction Engine — Patent Pending™</span><br>
+    <span class="keyword">def</span> <span class="fn">classify_student</span>(student) → RiskLabel:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;score  = <span class="num">0.35</span> × <span class="fn">cgpa_score</span>(student.hpnm_terkini)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;score += <span class="num">0.25</span> × <span class="fn">gpa_trend_score</span>(<span class="fn">linear_slope</span>([sem1, sem2, sem3]))<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;score += <span class="num">0.20</span> × <span class="fn">failure_penalty</span>(<span class="fn">count</span>(grades ∈ {C1, C2, F}))<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;score += <span class="num">0.10</span> × <span class="fn">spm_math_score</span>(student.spm.matematik)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;score += <span class="num">0.10</span> × <span class="fn">completion_score</span>(kredit / <span class="num">97</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># Normalize to 0–100 and threshold</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="str">"High Achiever"</span> <span class="keyword">if</span> score ≥ <span class="num">72</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="keyword">else</span> <span class="str">"On Track"</span> <span class="keyword">if</span> score ≥ <span class="num">50</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="keyword">else</span> <span class="str">"At Risk"</span>
+  </div>
+
+  <div class="model-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>FEATURE</th>
+          <th>WEIGHT</th>
+          <th>SIGNAL</th>
+          <th>DISTRIBUTION RANGE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>📊 Current CGPA (hpnm_terkini)</td>
+          <td>35% <span class="weight-bar" style="width:105px"></span></td>
+          <td>Tiered: 6 breakpoints from &lt;2.0 to ≥3.70</td>
+          <td>3.18 – 4.00 in cohort</td>
+        </tr>
+        <tr>
+          <td>📈 GPA Trend (OLS slope β₁)</td>
+          <td>25% <span class="weight-bar" style="width:75px"></span></td>
+          <td>Positive →100, Stable →70, Decline →10</td>
+          <td>Sem1→Sem3 regression</td>
+        </tr>
+        <tr>
+          <td>❌ Failed / Carried Subjects</td>
+          <td>20% <span class="weight-bar" style="width:60px"></span></td>
+          <td>0 →100, 1 →60, 2 →30, ≥3 →0</td>
+          <td>C1 or C2 grade flag</td>
+        </tr>
+        <tr>
+          <td>🧮 SPM Mathematics Grade</td>
+          <td>10% <span class="weight-bar" style="width:30px"></span></td>
+          <td>A →100, B →75, C →30, D/E →10</td>
+          <td>Proxy for prior knowledge</td>
+        </tr>
+        <tr>
+          <td>✅ Credit Completion %</td>
+          <td>10% <span class="weight-bar" style="width:30px"></span></td>
+          <td>≥53% →100, 48% →75, &lt;44% →25</td>
+          <td>44.3% – 53.6% in cohort</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warning-strip">
+    <strong>⚠️ DATA SCIENTIST DISCLOSURE:</strong> This model is a rule-based weighted classifier, NOT a neural network.
+    With n=27, training a deep learning model would result in severe overfitting (variance &gt;&gt; bias).
+    Occam's razor applies. The simplest model that explains the data IS the best model.
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ RISK TIERS ══════════ -->
+<section>
+  <div class="section-title">THREE TIERS. ONE TRUTH.</div>
+  <div class="section-subtitle">Every student falls somewhere on the distribution. WHERE does yours land?</div>
+
+  <div class="risk-grid">
+    <div class="risk-card risk-high">
+      <span class="risk-score">≥72</span>
+      <div class="risk-label">🏆 HIGH ACHIEVER</div>
+      <div class="risk-desc">
+        CGPA ≥ 3.50 • Positive GPA slope • Zero carried subjects.
+        These are your <em>outliers on the right tail</em> of the distribution.
+        Current cohort: <strong style="color:#00cc44">23 students (85.2%)</strong>
+      </div>
+    </div>
+    <div class="risk-card risk-mid">
+      <span class="risk-score">50–71</span>
+      <div class="risk-label">📊 ON TRACK</div>
+      <div class="risk-desc">
+        Within acceptable σ of mean performance. CGPA 2.00–3.49 or minor trend fluctuation.
+        Intervention recommended to prevent drift toward lower tail.
+        Current cohort: <strong style="color:#ffaa00">4 students (14.8%)</strong>
+      </div>
+    </div>
+    <div class="risk-card risk-low">
+      <span class="risk-score">&lt;50</span>
+      <div class="risk-label">🚨 AT RISK</div>
+      <div class="risk-desc">
+        2+ standard deviations below cohort mean. Negative GPA slope with carried subjects.
+        Requires immediate academic intervention.
+        Current cohort: <strong style="color:#ff3333">0 students (0%)</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ DATA PIPELINE ══════════ -->
+<section>
+  <div class="section-title">THE DATA PIPELINE</div>
+  <div class="section-subtitle">From raw Excel to actionable ML insight — in MILLISECONDS</div>
+
+  <div class="pipeline">
+    <div class="pipe-step">📥 iPAD.xlsx<br><small>5 sheets</small></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">🔀 ETL<br><small>merge + clean</small></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">📦 JSON<br><small>students.json</small></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">💾 localStorage<br><small>persistent store</small></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">🤖 Classifier<br><small>5 features</small></div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">📊 Dashboard<br><small>recharts</small></div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ FEATURES ══════════ -->
+<section>
+  <div class="section-title">FEATURES THAT WILL CHANGE YOUR LIFE</div>
+  <div class="section-subtitle">(Or at least your academic monitoring workflow)</div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>📈 GPA Trend Analysis</h3>
+      <p>
+        Ordinary Least Squares regression over Sem 1–3 GPA values.
+        Slope β₁ determines trend signal.
+        Projected Sem 4–6 displayed as <code>fillOpacity: 0.4</code> bars.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h3>🎯 Risk Classification</h3>
+      <p>
+        Deterministic weighted scoring. Zero randomness.
+        <code>classifyStudent(s): ClassificationResult</code> returns label,
+        score 0–100, and <strong>explainability factors</strong> in Malay/English.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h3>🔮 CGPA Projection</h3>
+      <p>
+        <code>predictFutureCgpa(s)</code> extends the OLS trend line
+        to Semester 6. Clamped to [0.00, 4.00].
+        Returns <code>null</code> if fewer than 2 data points (statistically invalid).
+      </p>
+    </div>
+    <div class="feature-card">
+      <h3>✏️ Manual Data Entry</h3>
+      <p>
+        Tabbed modal with real-time GPA recalculation on grade change.
+        Auto-computes <code>hpnm_terkini</code>, <code>kredit_diperoleh</code>,
+        and <code>peratus_siap</code> on save.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h3>📦 Zero-Backend Architecture</h3>
+      <p>
+        All state in <code>localStorage</code>. No API calls. No database.
+        Seeds from <code>students.json</code> on first load.
+        Runs entirely client-side — <em>serverless by design</em>.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h3>📊 Cohort Aggregates</h3>
+      <p>
+        <code>getCohortStats(students[]): CohortStats</code> returns
+        mean CGPA, risk distribution counts, and
+        <code>avgGpaTrend: number[]</code> for the cohort-level line chart.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ GPA BAR CHART VISUAL ══════════ -->
+<section>
+  <div class="section-title">COHORT GPA — VISUAL PROOF</div>
+  <div class="section-subtitle">Average GPA per semester — the upward trend is STATISTICALLY OBSERVABLE</div>
+
+  <div class="bar-chart">
+    <div class="bar-wrap">
+      <div class="bar-val">3.61</div>
+      <div class="bar" style="height:135px"></div>
+      <div class="bar-lbl">SEM 1<br>(Sesi I 25/26)</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-val">3.54</div>
+      <div class="bar" style="height:118px; background:linear-gradient(to top, #0071BC, #00f5ff)"></div>
+      <div class="bar-lbl">SEM 2<br>(Sesi II 25/26)</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-val">3.75</div>
+      <div class="bar" style="height:155px"></div>
+      <div class="bar-lbl">SEM 3<br>(Sesi I 26/27)</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-val">~3.78</div>
+      <div class="bar" style="height:160px; background:linear-gradient(to top, #333, #555); box-shadow:none; border:1px dashed #555"></div>
+      <div class="bar-lbl">SEM 4*<br>(projected)</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-val">~3.82</div>
+      <div class="bar" style="height:166px; background:linear-gradient(to top, #333, #555); box-shadow:none; border:1px dashed #555"></div>
+      <div class="bar-lbl">SEM 5*<br>(projected)</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-val">~3.85</div>
+      <div class="bar" style="height:170px; background:linear-gradient(to top, #333, #555); box-shadow:none; border:1px dashed #555"></div>
+      <div class="bar-lbl">SEM 6*<br>(projected)</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:14px;color:#444;margin-top:10px">
+    * Projected values computed via OLS linear regression. Dashed = extrapolated, not observed.
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ QUOTES ══════════ -->
+<section>
+  <div class="section-title">WHAT THE DATA IS TELLING YOU</div>
+
+  <div class="quote-block">
+    <div class="quote-text">
+      "In God we trust. All others must bring data."
+    </div>
+    <div class="quote-attr">— W. Edwards Deming (attributed) · Quality Management Pioneer · p-value: N/A</div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">
+      "The goal is to turn data into information, and information into insight."
+    </div>
+    <div class="quote-attr">— Carly Fiorina · Former CEO, Hewlett-Packard · Confidence interval: 95%</div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">
+      "Without data, you're just another person with an opinion."
+      And with 27 data points, a 5-feature weighted classifier, and
+      a cohort average CGPA of 3.643, you are <em>anything but</em> just another person with an opinion.
+    </div>
+    <div class="quote-attr">— W. Edwards Deming (modified for academic context) · Cohen's d: large effect</div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- ══════════ TECH STACK ══════════ -->
+<section>
+  <div class="section-title">THE TECHNOLOGY STACK</div>
+  <div class="section-subtitle">Enterprise-grade. Zero-compromise. 100% TypeScript-safe.</div>
+
+  <div class="feature-grid">
+    <div class="feature-card" style="border-left-color:var(--neon-green)">
+      <h3 style="color:var(--neon-green)">⚡ Next.js 16</h3>
+      <p>App Router, Partial Prerender, Turbopack. Zero-config static generation for all 5 routes. Build time: &lt;200ms.</p>
+    </div>
+    <div class="feature-card" style="border-left-color:var(--neon-cyan)">
+      <h3 style="color:var(--neon-cyan)">🔷 TypeScript</h3>
+      <p>Strict mode. Zero <code>any</code> types. <code>GradeValue</code>, <code>RiskLabel</code>, <code>ClassificationResult</code> — fully typed end-to-end.</p>
+    </div>
+    <div class="feature-card" style="border-left-color:var(--neon-yellow)">
+      <h3 style="color:var(--neon-yellow)">🎨 Tailwind CSS v4</h3>
+      <p>CSS variable-based theming. Politeknik brand tokens: <code>poly-green: #007A3D</code>, <code>poly-blue: #003F87</code>.</p>
+    </div>
+    <div class="feature-card" style="border-left-color:var(--neon-orange)">
+      <h3 style="color:var(--neon-orange)">📊 Recharts</h3>
+      <p>BarChart, LineChart, PieChart (donut). ResponsiveContainer. Custom tooltips. OLS projection overlaid as faded bars.</p>
+    </div>
+    <div class="feature-card" style="border-left-color:var(--neon-pink)">
+      <h3 style="color:var(--neon-pink)">💡 Client-side ML</h3>
+      <p>Pure TypeScript. No Python. No sklearn. Deterministic weighted scoring — O(1) complexity per student. Reruns on every state change.</p>
+    </div>
+    <div class="feature-card" style="border-left-color:#8855ff">
+      <h3 style="color:#8855ff">💾 localStorage API</h3>
+      <p>Seed → persist → update. Zero backend. <code>useStudentStore()</code> custom hook. Writes <code>ipad_last_updated</code> timestamp on every save.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<div class="cta-section">
+  <h2>🔥 YOUR COHORT DATA IS WAITING 🔥</h2>
+  <p>
+    Stop guessing. Stop gut-feeling. Start making
+    <strong style="color:var(--neon-yellow)">evidence-based decisions</strong>
+    powered by descriptive statistics, linear regression projections,
+    and a weighted ML classifier that <em>actually makes sense</em>.
+  </p>
+  <a href="/dashboard" class="btn-primary">📊 ENTER THE DASHBOARD</a>
+  <a href="/students" class="btn-secondary">👁️ VIEW ALL 27 STUDENTS</a>
+  <div style="margin-top:24px;font-size:14px;color:#333;font-family:monospace">
+    Program DIT Trek SAD · Kohort Ambilan Sesi I: 2025/2026<br>
+    PA: Hj. Mohd Azlan bin Ab. Aziz · Politeknik Malaysia
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p style="color:#222;font-size:13px;margin-bottom:8px;font-family:monospace">
+    iPAD Dashboard v1.0 | Built with Next.js 16, TypeScript, Recharts, and Pure Mathematical Determinism™
+  </p>
+  <p>
+    <a href="/">Home</a> &nbsp;·&nbsp;
+    <a href="/dashboard">Dashboard</a> &nbsp;·&nbsp;
+    <a href="/students">Students</a> &nbsp;·&nbsp;
+    <a href="/students/new">Add Student</a>
+  </p>
+  <p style="margin-top:12px;font-size:12px;color:#1a1a1a;font-family:monospace">
+    © 2026 iPAD — Intelligent Predictive Academic Dashboard · All Rights Reserved · No data was harmed in the making of this website · R² &gt; 0.90 guaranteed*
+  </p>
+  <p style="font-size:11px;color:#111;margin-top:4px;font-family:monospace">
+    *R² figure not independently verified. For entertainment purposes only. This is not financial advice.
+  </p>
+</footer>
+
+<!-- ══════════ STARFIELD JS ══════════ -->
+<script>
+(function() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars;
+
+  function init() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    stars = Array.from({ length: 200 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.5,
+      a: Math.random(),
+      da: (Math.random() - 0.5) * 0.005
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      s.a += s.da;
+      if (s.a < 0 || s.a > 1) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0, 255, 65, ${s.a * 0.6})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  init();
+  draw();
+  window.addEventListener('resize', init);
+})();
+</script>
+
+</body>
+</html>
