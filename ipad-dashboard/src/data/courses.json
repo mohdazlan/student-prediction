@@ -1,0 +1,275 @@
+[
+  {
+    "code": "MPU24031",
+    "name": "Bahasa Kebangsaan A",
+    "semester": 1,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU24041",
+    "name": "Bahasa Kebangsaan B",
+    "semester": 1,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU24XX1",
+    "name": "Mata Pelajaran Umum Sem 1 (MPU Pilihan)",
+    "semester": 1,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU22153",
+    "name": "Tamadun Islam dan Tamadun Asia",
+    "semester": 1,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DBM10143",
+    "name": "Matematik Teknologi",
+    "semester": 1,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFC10263",
+    "name": "Asas Pengaturcaraan",
+    "semester": 1,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFC10273",
+    "name": "Pembangunan Laman Web",
+    "semester": 1,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFC10353",
+    "name": "Asas Jaringan Komputer",
+    "semester": 1,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU23162",
+    "name": "Bahasa Inggeris untuk Komunikasi 1",
+    "semester": 1,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU23272",
+    "name": "Bahasa Inggeris untuk Komunikasi 2",
+    "semester": 1,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU24051",
+    "name": "Falsafah dan Isu Semasa",
+    "semester": 2,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU24061",
+    "name": "Sains, Teknologi dan Kejuruteraan dalam Tamadun",
+    "semester": 2,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "MPU24XX2",
+    "name": "Mata Pelajaran Umum Sem 2 (MPU Pilihan)",
+    "semester": 2,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "DBM20153",
+    "name": "Statistik Teknologi",
+    "semester": 2,
+    "credits": 3,
+    "prerequisite": "DBM10143"
+  },
+  {
+    "code": "DFC20283",
+    "name": "Struktur Data dan Algoritma",
+    "semester": 2,
+    "credits": 3,
+    "prerequisite": "DFC10263"
+  },
+  {
+    "code": "DFC20293",
+    "name": "Pembangunan Aplikasi Web",
+    "semester": 2,
+    "credits": 3,
+    "prerequisite": "DFC10273"
+  },
+  {
+    "code": "DFC20313",
+    "name": "Pengaturcaraan Berorientasikan Objek",
+    "semester": 2,
+    "credits": 3,
+    "prerequisite": "DFC10263"
+  },
+  {
+    "code": "DFK20013",
+    "name": "Pembangunan Sistem Digital",
+    "semester": 2,
+    "credits": 3,
+    "prerequisite": "DFC10263"
+  },
+  {
+    "code": "DBM30263",
+    "name": "Matematik Diskret",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": "DBM10143"
+  },
+  {
+    "code": "DFC30333",
+    "name": "Kejuruteraan Perisian",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": "DFC20313"
+  },
+  {
+    "code": "DFK30023",
+    "name": "Pangkalan Data",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": "DFC10263"
+  },
+  {
+    "code": "DFK30033",
+    "name": "Pembangunan Aplikasi Mudah Alih",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": "DFC20313"
+  },
+  {
+    "code": "DFK30053",
+    "name": "Antaramuka Pengguna dan Pengalaman",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": "DFC20283"
+  },
+  {
+    "code": "DFP30313",
+    "name": "Latihan Industri Persiapan",
+    "semester": 3,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFC40363",
+    "name": "Pembangunan Aplikasi Lanjutan",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DFC30333"
+  },
+  {
+    "code": "DFK40063",
+    "name": "Keselamatan Maklumat",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DFC10353"
+  },
+  {
+    "code": "DFK40073",
+    "name": "Pengkomputeran Awan",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DFC10353"
+  },
+  {
+    "code": "DFK40083",
+    "name": "Analitik Data",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DBM20153"
+  },
+  {
+    "code": "DFP40323",
+    "name": "Projek Akhir 1",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DFP30313"
+  },
+  {
+    "code": "MPU34082",
+    "name": "Keusahawanan",
+    "semester": 4,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "DBM40173",
+    "name": "Matematik Kejuruteraan Lanjutan",
+    "semester": 4,
+    "credits": 3,
+    "prerequisite": "DBM30263"
+  },
+  {
+    "code": "DFC50373",
+    "name": "Pengaturcaraan Lanjutan",
+    "semester": 5,
+    "credits": 3,
+    "prerequisite": "DFC40363"
+  },
+  {
+    "code": "DFK50093",
+    "name": "Kecerdasan Buatan",
+    "semester": 5,
+    "credits": 3,
+    "prerequisite": "DFK40083"
+  },
+  {
+    "code": "DFK50103",
+    "name": "Pembangunan Sistem Pintar",
+    "semester": 5,
+    "credits": 3,
+    "prerequisite": "DFK50093"
+  },
+  {
+    "code": "DFP50333",
+    "name": "Projek Akhir 2",
+    "semester": 5,
+    "credits": 3,
+    "prerequisite": "DFP40323"
+  },
+  {
+    "code": "MPU34092",
+    "name": "Pengurusan dan Kepimpinan",
+    "semester": 5,
+    "credits": 2,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFC60383",
+    "name": "Sistem Teragih dan Perkhidmatan Web",
+    "semester": 6,
+    "credits": 3,
+    "prerequisite": "DFC50373"
+  },
+  {
+    "code": "DFK60113",
+    "name": "Latihan Industri",
+    "semester": 6,
+    "credits": 3,
+    "prerequisite": ""
+  },
+  {
+    "code": "DFP60343",
+    "name": "Projek Akhir 3",
+    "semester": 6,
+    "credits": 3,
+    "prerequisite": "DFP50333"
+  }
+]
